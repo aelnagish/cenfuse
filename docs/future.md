@@ -1,9 +1,9 @@
 # Future development
 
-Open problems after cenfuse 0.19.0, for developers. Each entry gives the problem, its evidence, what would settle it
+Open problems after cenfuse 0.19.3, for developers. Each entry gives the problem, its evidence, what would settle it
 (**Settle**) and where to start (**Code**). Entry numbers are stable (the code, tests and docs cite `future.md #N`); a closed
 entry keeps its number as one line under [Closed entries](#closed-entries). Release history: [CHANGELOG.md](../CHANGELOG.md).
-The next new entry is 86.
+The next new entry is 87.
 
 **Status.** *open*; *partly done*; *built, unchecked* (in the code, untested by truth); *waiting for data*; *user's decision*.
 Ideas measured and not adopted: [Tested, not adopted](#tested-not-adopted) and [Tried and set aside](#tried-and-set-aside-not-in-designmd).
@@ -17,7 +17,7 @@ every arm rerun for a release, most replaying a stored satellite search (`--sate
 `benchmark/release.sh` that writes docs/benchmark.md). docs/constants.md is generated from the code (`python -m cenfuse.consts`):
 edit the code. Truth files, stored runs and analysis scripts live outside the repo under `$CENFUSE_BENCH_DATA`, one nested
 folder per release (v2-v7 = 0.1.0 development, v8 = 0.8, v9 = 0.9, v10 = 0.10.0, v10.1-v10.3 = 0.10.1, v10.4 = 0.11, v11 = 0.12,
-v12 = 0.13, v13 = 0.14, v14 = 0.15, v15 = the 0.16 CpG line, v16 = 0.16, v17-v18 = 0.17, v19 = 0.18, v20 = 0.19); scripts are cited as `v14 bench/x.py`.
+v12 = 0.13, v13 = 0.14, v14 = 0.15, v15 = the 0.16 CpG line, v16 = 0.16, v17-v18 = 0.17, v19 = 0.18, v20 = 0.19.0, v21 = 0.19.3); scripts are cited as `v14 bench/x.py`.
 
 ## Rules for any change
 
@@ -82,9 +82,9 @@ clusters (40 chromosome-runs where the second array is right) and yeasts' AT tro
 ## All entries
 
 Grouped by area below; each entry opens with its status.
-- **Open:** 2, 6, 16, 27, 28, 38, 41, 42, 43, 45, 48, 49, 50, 51, 54, 55, 57, 61, 70, 71, 72, 77, 78, 79, 81, 82.
-- **Partly done:** 1, 5, 8, 9, 10, 14, 15, 34, 35, 37, 39, 44, 46, 47, 52, 53, 56, 58, 60, 62, 63, 65, 66, 73, 76, 84.
-- **Built, unchecked by truth:** 30, 31, 32, 68, 74, 83, 85. **Waiting for data:** 4, 13, 22, 29. **User's decision:** 7, 80.
+- **Open:** 2, 6, 16, 27, 28, 38, 41, 42, 43, 45, 48, 49, 50, 51, 54, 55, 57, 61, 70, 71, 72, 77, 78, 79, 81, 82, 86.
+- **Partly done:** 1, 5, 8, 9, 10, 14, 15, 34, 35, 37, 39, 44, 46, 47, 52, 53, 56, 58, 60, 62, 63, 65, 66, 73, 76, 83, 84, 85.
+- **Built, unchecked by truth:** 30, 31, 32, 68, 74. **Waiting for data:** 4, 13, 22, 29. **User's decision:** 7, 80.
 - **Tested, not adopted:** 3, 40, 67, 75 ([below](#tested-not-adopted)). **Closed:** 11, 12, 17-21, 23-26, 33, 36, 59, 64, 69
   ([below](#closed-entries)).
 
@@ -540,7 +540,7 @@ founders already argue against narrowing onto CentC. **Code:** `sat/centromere.p
 
 ### 83. The recruitment fold floor outside maize
 
-Built, unchecked (0.19.2, maize NAM only). Recruitment admits a family only when at least 4 times the cores' share of its copies
+Partly done (0.19.2). Recruitment admits a family only when at least 4 times the cores' share of its copies
 lies inside them (`TE_RECRUIT_FOLD`), beside the binomial P. Without it, a family of thousands of copies a little denser around
 centromeres passes on count alone. In the 26 NAM founders such Retand and Tekay families (up to 18,000 copies, 1.4-3-fold)
 outnumbered the CRM families, widened the cores and misled the age choice (#71, #82). Every floor from 3 to 6 gives the same NAM
@@ -550,12 +550,18 @@ Genomes without an LTR signature are untouched (recruitment needs a seed): the 1
 0.19.1 have none. **Risks.** A genome whose true centromeric families are under 4-fold loses them, and with them cores on the
 chromosomes they carried. The age choice acts on the 13 tomatoes and *P. annua* Pa1A (#31), where a changed signature can undo
 its moves. *Arachis* (a non-CRM seed at 11.6-fold whose recruited cores were 1.5-fold, so not decisive) may now pass the 10-fold
-bar and decide. **Settle:** the plant benchmark, 0.19.1 against 0.19.2, with floors 3-6 to see whether the plateau holds outside
-maize. **Code:** `sat/signature.py` `recruit`, `sat/params.py` `TE_RECRUIT_FOLD`.
+bar and decide. **Benchmark** (0.19.3 release runs, the changed runs replayed with 0.19.1 and 0.19.2): the floor made 4
+confident errors right (*Sesbania bispinosa* chr1 in both accessions, SbTA02 chr5, *O. australiensis* chr2), raised 11 right
+calls (tomato LA0458 and LA1982, pepper Zunla-1 Chr03), lowered 1 (Zunla-1 Chr06 with all inputs) and made none wrong. In
+*Arachis* (panel, no truth) the floor keeps 1-3 of the 17-21 Tekay families per chromosome (cores 1.4-5.8-fold before,
+4.1-27.8-fold after, significant on 12 of 20 chromosomes instead of 20), and 7 satellite calls that the wide cores had
+confirmed (`te_concordant`) fall from `high` or `medium` to `low`; the seed stays non-decisive. **Settle:** floors 3-6 on the
+plant benchmark, to see whether the plateau holds outside maize. **Code:** `sat/signature.py` `recruit`, `sat/params.py`
+`TE_RECRUIT_FOLD`.
 
 ### 85. Placing the call on the youngest copies
 
-Built, unchecked (0.19.3). The signature's youngest tenth of dated copies gets a core per chromosome (`young_cores`), gated per
+Partly done (0.19.3). The signature's youngest tenth of dated copies gets a core per chromosome (`young_cores`), gated per
 genome by the premise test, and `call_regions` moves a strong core's call there (`young_core`) when its young copies mark it more
 than the call. The parameter `young_move` False (`TE_YOUNG_MOVE`) only flags `young_core_elsewhere`, and the Hi-C stage's
 `te_hic_pair` and the cis LTR test still use the full core, so Hi-C can move a `young_core` call. Exploratory, on maize NAM.
@@ -578,13 +584,19 @@ only to choose between density peaks (`age_choice`, #71) and as a second line fo
   covering 58% of the call on average) and hold the whole CENH3 domain in 23 of 26. Four calls carry `young_core_elsewhere`
   (3 of them wrong: B73 chr9, M37W chr10, P39 chr5). None of the moves left an array inside the new call unrecorded. The 9
   wrong calls without a young flag are chr10 (HP301, Il14H, Mo18W), chr9 (Oh7B, P39), chr8 (Il14H, P39), P39 chr4 and CML277 chr5.
+- **0.19.3 on the benchmark** (every run of the 0.19.0 release, against 0.19.0). The rule moved 21 calls. All 10 with truth
+  are right after the move: 7 were confident errors (maize Mo17 chr5 and *Ae. tauschii* Chr7 in 3 runs each, pepper
+  G1-36576 Chr09), 3 were right already (*Ae. geniculata* chr05M `low` to `medium`, G1-36576 Chr09 with Hi-C,
+  *O. australiensis* chr4 `high` to `medium`). The other 11 moved on the polyploid panel, whose homoeologous calls agree more
+  often (667 of 1,110 pairs to 673 of 1,109). `young_core_elsewhere` marks 52 chromosome-runs; 12 have truth, and the call is a
+  confident error on 4 of them.
 - **Risks.** Moving satellite calls toward an LTR core went badly on the panel before (#45: `satellite_in_core` changed 80 calls
   in 17 species, and the pairs it touched came apart). Some genomes have few young copies. In Athila, Retand and most Tekay
   lineages young copies avoid the cores, and in tobacco CENH3 binds Tekay, not CRM (#46). The premise test of `ageline.py` (young
   copies lie in the other chromosomes' cores more often than old ones) could gate the rule per genome.
-- **Settle:** the plant benchmark arms with `tes/` (maize Mo17, *Ae. tauschii*, *Ae. geniculata*, barley, rice, sorghum, the
-  tomatoes, potato, pepper) and the NAM founders, against 0.19.2, counting confident calls moved wrong to right and right to
-  wrong. **Code:** `sat/signature.py` (`age_choice`, cores), `sat/centromere.py` (`call_regions`), `ageline.py`.
+- **Settle:** a genome whose CENH3 binds a non-CRM lineage (tobacco's Tekay, #46) or with few dated copies, with truth; the 4
+  confident errors beside a `young_core_elsewhere` flag (a core not strong enough to move to). **Code:** `sat/signature.py`
+  (`age_choice`, cores), `sat/centromere.py` (`call_regions`), `ageline.py`.
 
 ## Hi-C
 
@@ -722,6 +734,22 @@ pre-registered bar (≥ 90% of raises right) was missed: 14 of 16, 88% (pig's tw
 non-centromeric trans cluster (potato: 1 of 64), is not stated in design.md. **Settle:** its raises scored against functional truth
 only (cattle and goat CENP-A first: #35), ≥ 90% right or its role narrowed; the risk stated in design.md. **Code:** `fuse.py`
 (`hic_support`).
+
+### 86. Hi-C moves that rest on one leave-one-out pass
+
+Open. A Hi-C peak moves a call only when it passes all three of the engine's tests (bootstrap, leave one partner out, null
+replicates). Leaving a partner out depends on where the other chromosomes' calls lie, so a change that narrows or moves some
+calls can flip it on a chromosome whose own contacts did not change. Pepper Zunla-1 Chr12 with Hi-C (CHANGELOG 0.19.3): its
+peak sits on CENH3 at 123.0 Mb in 0.19.0 and 0.19.3 (peak ratio 12.0, the highest in the genome; bootstrap 1.00; null P
+0.005), and the sequence call 2.5-4.3 Mb away is wrong in both. In 0.19.0 Hi-C moved the call. In 0.19.3 three of its
+references (Chr06, Chr07, Chr10) are long-unit arrays inside the CRM cores instead of the whole cores (0.19.1) and Chr03
+joins them (0.19.2); one partner left out now moves the peak, the level falls to `medium`, and the call stays
+(`hic_disagrees_weak`). With 0.19.1 alone the gate fell to `support` (4-5 of 10 chromosomes) and 7 right pepper
+chromosomes went wrong (6 confidently); 0.19.2 and 0.19.3 restored 6 of them.
+**Settle:** over the release runs, count the Hi-C moves and `hic_disagrees_weak` flags whose level hangs on the
+leave-one-partner-out test alone, and how often each flips when one reference call is narrowed or dropped; change the test
+only for a reason that holds beyond pepper. **Code:** `hicfuse.py` (`lopo_all`), `hic/confidence.py` (`leave_one_out`,
+`level`).
 
 ## AT troughs
 

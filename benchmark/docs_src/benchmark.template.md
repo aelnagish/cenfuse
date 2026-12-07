@@ -1,10 +1,12 @@
 # Benchmarks
 
-How well cenfuse 0.19.0 finds centromeres, scored against centromeres mapped on the same assembly. Every result table
-comes from one run of the release (2026-11-18): the 318 benchmark runs and 106 panel runs of 0.18.0 replayed with
-0.19.0 (29 `low` calls of the benchmark runs and 1 of the panel moved to a repeat-family window that the repeat-density
-line confirms, no confident call changed: [repeat families](#repeat-centromeres-from-the-fasta)), and the runs of the 22
-genomes added in 0.17 ([their own section](#genomes-added-in-017)).
+How well cenfuse 0.19.3 finds centromeres, scored against centromeres mapped on the same assembly. Every result table
+comes from one run of the release (2026-12-06): the 318 benchmark runs and 106 panel runs of 0.19.0 replayed with
+0.19.3 (three LTR rules made on maize changed only runs with `tes/`: 15 chromosome-runs of the benchmark, none from right
+to wrong, confident errors 82 → 76, and the panel's homoeologous calls agree more often: [how the benchmark was
+run](#how-the-benchmark-was-run)), and the runs of the 22 genomes added in 0.17, replayed the same way ([their own
+section](#genomes-added-in-017): confident errors 29 → 25, while one right chromosome became a confident error in its two
+runs with Hi-C).
 Per chromosome-run, every result is in [benchmark/results.tsv](../benchmark/results.tsv), and for the added genomes
 in [benchmark/results_017.tsv](../benchmark/results_017.tsv). A few checks of parts the release did not change come
 from earlier runs, and one table from an early form of the LTR line; each says so: the Hi-C depth series, the CpG
@@ -69,7 +71,7 @@ The [CpG line](#kinetochores-from-cpg-methylation) says that where it passes.
 
 Over every genome with truth instead (63 assemblies, the 13 tomatoes, *Ae. geniculata*, *S. verrucosum*, cucumber and
 grape included, each with its run with the most inputs; `python -m benchmark.summary`, as the README quotes it): `high`
-453 of 459 right, `medium` 137 of 155, `low` 155 of 197. The added genomes hold 15 confidently wrong calls, 14 of them in
+457 of 462 right, `medium` 139 of 156, `low` 151 of 193. The added genomes hold 15 confidently wrong calls, 14 of them in
 *Solanum* (12 in the tomato accessions, 2 in *S. verrucosum*).
 
 - **Satellite centromeres** (apes, macaques, rice, *B. rapa*, soybean, sorghum, *Arabidopsis*, grape): right on nearly
@@ -79,7 +81,7 @@ grape included, each with its run with the most inputs; `python -m benchmark.sum
   → 55 of 156 with 0.19, *Ae. geniculata* 0 → 8 of 14, potato 2 → 5 of 11, barley 0 of 7), and since 0.19 also where the
   family test fails but its windows meet the densest repeats on most chromosomes (*Ae. tauschii* 1 → 7 of 7). `tes/` places most: barley 7 of 7,
   potato 10 of 11, *Ae. geniculata* 13 of 14, 13 tomatoes 115 of 156. Confident calls from an LTR core are less reliable than the table above: in the 13
-  tomatoes `medium` is right 54 of 67 times (81%) and `high` 4 of 5.
+  tomatoes `medium` is right 56 of 69 times (81%) and `high` 5 of 6.
 - **Point and regional centromeres** (fungi, *Plasmodium*): AT troughs place them from the FASTA in AT-rich genomes
   (*P. falciparum* 13 of 14, *N. crassa* 7 of 7, *V. dahliae* and *M. sympodialis* 8 of 8, all `low`), and the
   repeat-density line places *C. neoformans* (14 of 14, `low`). Hi-C finds most others (yeast 16 of 16, *Z. tritici* 19
@@ -125,7 +127,7 @@ cenfuse does on a genome it was not developed on. From 0.17 on they are developm
   kb, with or without Hi-C, not the 250 kb of the development fungi, under which most *Pneumocystis* chromosomes
   (0.27-0.64 Mb) would be right by chance; holocentric genomes: any confident call is wrong.
 
-Right / chromosomes with truth (confidently wrong in brackets), cenfuse 0.19.0; for holocentric controls, confident calls /
+Right / chromosomes with truth (confidently wrong in brackets), cenfuse 0.19.3; for holocentric controls, confident calls /
 chromosomes.
 
 {{HELD17_ROWS}}
@@ -133,7 +135,7 @@ chromosomes.
 {{HELD17_POOLED}}
 
 - **Confidence held less well than on the development genomes.** With 0.16.1, `high` calls were right 95% of the time
-  and `medium` 74%, against 99% and 88% on the development genomes (above). Read a `medium` call on a new genome as a
+  and `medium` 74%, against 99% and 89% on the development genomes (above). Read a `medium` call on a new genome as a
   strong lead, not a result.
 - **Every confident miss has one of three causes** (table below):
     - **Centromeres away from the genome's main satellite** ([future.md
@@ -143,12 +145,14 @@ chromosomes.
     confident misses; on 5 the 43-bp satellite, where the CRM signature sits too). Cotton CM104175.1 is a related case:
     satellite, CRM core and Hi-C all place it 4.2 Mb from CENH3.
   - **A CRM core** (`medium`; [future.md
-    #79](future.md#79-how-far-confidence-holds-on-genomes-cenfuse-was-not-developed-on)): on a core alone, right on 14
-    of 22 such calls in pepper, 0 of 2 in *Sesbania* (chr1 of both lines, 22 Mb from CENH3), 3 of 3 in *Populus* and 2
-    of 2 in *O. australiensis*; in the development genomes such calls were right 107 of 126 times. *Sesbania* SbTA02
-    chr5 is the same kind of miss: a weak CRM core 9.7 Mb from CENH3 replaced a right `low` satellite call.
-  - **A neighbor of the centromere**: *O. australiensis* chr2 (`high`), a satellite array 1 Mb outside the LTR core that
-    holds CENH3 (the authors' neocentromere).
+    #79](future.md#79-how-far-confidence-holds-on-genomes-cenfuse-was-not-developed-on)): on a core alone, with 0.16.1,
+    right on 14 of 22 such calls in pepper, 0 of 2 in *Sesbania* (chr1 of both lines, 22 Mb from CENH3), 3 of 3 in
+    *Populus* and 2 of 2 in *O. australiensis*; in the development genomes such calls were right 107 of 126 times.
+    *Sesbania* SbTA02 chr5 was the same kind of miss: a weak CRM core 9.7 Mb from CENH3 replaced a right `low` satellite
+    call. With 0.19.3 the three *Sesbania* misses are right, and such calls are right on 24 of 32 in pepper and 4 of 4 in
+    *O. australiensis*.
+  - **A neighbor of the centromere**: *O. australiensis* chr2 from the FASTA (`high`), a satellite array 1 Mb outside the
+    LTR core that holds CENH3 (the authors' neocentromere); with `tes/` 0.19.3 moves the call onto the core.
 - **Right but unsure.** *Sesbania* from the FASTA, 6 of 6 in both lines, all `low`: with six chromosomes the
   one-per-chromosome test cannot pass unless every chromosome is perfect. Cotton from the FASTA, 24 of 26 `low`. The
   donkey, 14 of 31 `low`: its satellite calls on satellite-free centromeres are wrong but stay `low`. *Populus* from the
@@ -161,16 +165,24 @@ chromosomes.
   CENH3 sits largely on satellite arrays, which the satellite line finds (all `low`), and *Leptidea*, where the
   repeat-family test passes on windows of 0-2 family K-mers, too few to show a cluster, so since 0.18 the line places
   nothing there (0.17: 16 `low` calls).
-- **What 0.17, 0.18 and 0.19 changed.** 0.17, against 0.16.1 on the same genomes and inputs: only *P. carinii*, whose AT
+- **What 0.17, 0.18, 0.19 and 0.19.3 changed.** 0.17, against 0.16.1 on the same genomes and inputs: only *P. carinii*, whose AT
   troughs at chromosome ends no longer place calls (`at_interior`, the case that prompted the rule). 0.18, against 0.17.0:
   18 `low` calls of the FASTA alone moved to a repeat-family window (`fam_over_low`), 11 from wrong to right (pepper 10,
   cotton 1) and none the other way; in the holocentric *Leptidea* the line, whose windows there hold 0-2 family K-mers, no
-  longer places its 16 `low` calls. 0.19, against 0.18.0 (below): no call changes; the repeat-family line's test against
+  longer places its 16 `low` calls. 0.19, against 0.18.0: no call changes; the repeat-family line's test against
   repeat density passes genome-wide in *Luzula sylvatica* (4 of 6) but, each chromosome left out in turn, on none.
+  0.19.3, against 0.19.0 (below): 42 chromosome-runs change, all in runs with `tes/` of pepper, *Sesbania* and
+  *O. australiensis*. Six confident errors become right: *Sesbania* chr1 (both lines), SbTA02 chr5 and *O. australiensis*
+  chr2 by the fold floor of LTR recruitment (0.19.2), pepper G1-36576 Chr09 and, with Hi-C, Chr08 by the young core
+  (0.19.3); 8 right calls fall from `high` to `medium` and 4 rise. One right call becomes a confident error, 3.1 Mb off:
+  pepper Zunla-1 Chr12 in its two runs with Hi-C. Its sequence call was wrong in 0.19.0 too, and Hi-C moved it onto
+  CENH3. 0.19.1 narrows some of the pepper calls Hi-C takes as references to long-unit arrays inside the cores, and the
+  Hi-C peak, still on CENH3, no longer passes its leave-one-out test, so the call stays
+  ([future.md #86](future.md#86-hi-c-moves-that-rest-on-one-leave-one-out-pass)).
 
 {{HELD17_CHANGES}}
 
-Every confident miss on the added genomes (0.19.0; the same with 0.16.1, 0.17.0 and 0.18.0):
+Every confident miss on the added genomes (0.19.3; with 0.16.1 to 0.19.0 the same but for the changes above):
 
 {{HELD17_MISSES}}
 
@@ -207,7 +219,8 @@ Every confident miss on the added genomes (0.19.0; the same with 0.16.1, 0.17.0 
   FASTA and with Hi-C; with `tes/` a minority LTR core replaces it, 2.1 Mb off (`low`).
 - **Maize** Mo17: the 180-bp knob repeat is the most abundant satellite family (23.6 Mb) and gets the role
   `interstitial`; CentC is centromeric on all 10 chromosomes. 9 of 10 right (7 overlap CENH3). The miss, chr5 (`high`),
-  has CENH3 on satellite-free DNA 2 Mb from the CentC array.
+  has CENH3 on satellite-free DNA 2 Mb from the CentC array; with `tes/` the young core of the CRM signature places it
+  there (`medium`): 10 of 10.
 - **HG002** (diploid human, 46 chromosomes): 46 of 46 calls on the CenSat active array (45 `high`).
 - **Chicken** GGswu (truth on 33 of 40 chromosomes): 27 of 33 (chance 6.4, P 4e-22), 2 more within 1 Mb. Every call
   is `low`: chicken centromeres use chromosome-specific satellites, so no family dominates (chr5, chr27 and Z have none).
@@ -260,12 +273,15 @@ chromosomes (confidently wrong):
 - ***Arabidopsis*:** Athila cores flank the CENH3 domain, 0.46-1.38 Mb away, on all 5 chromosomes. CEN180 passes the
   one-per-chromosome test, so Athila only flags and the satellite calls stand. Had Athila decided, all 5 would be wrong.
 - ***Ae. tauschii*:** CRM cores hold CENH3 on all 7 chromosomes, beside the satellite arrays; 5 calls move onto them.
-  Chr5 and Chr7 stay at a core's edge, 1.3 and 3.1 Mb off, and are confidently wrong.
+  Chr5 and Chr7 stay at a core's edge, 1.3 and 3.1 Mb off; since 0.19.3 the young core moves Chr7 onto CENH3
+  (`medium`), and Chr5 stays confidently wrong.
 - **Tomato with `tes/` alone:** significant cores on all 12 chromosomes, 7 overlapping CENH3; 8 of 12 calls right. Two
   misses are `medium`, and nothing in the LTR line tells them from the right ones
   ([future.md #27](future.md#27-wrong-ltr-cores-that-look-right)). With Hi-C: 10 of 12, none confidently wrong.
 - **A head-to-head test protects right satellite calls:** a decisive core replaces a confident satellite call only if
-  its family marks the core significantly more than the call. Here it keeps one right call, *Ae. geniculata* chr05M.
+  its family marks the core significantly more than the call. Here it keeps one right call, *Ae. geniculata* chr05M,
+  which the young core then moves onto the chromosome's other CENH3 peak, still right
+  ([below](#an-allotetraploid-and-a-wild-potato)).
 - **Fungi, CHM13 and the holocentric genomes:** no signature decides; every call equals the call without `tes/`.
 
 **The annotation matters.** The decisive test needs a family concentrated on most chromosomes, so it needs a sensitive
@@ -301,8 +317,9 @@ the frozen rule, with WGS of another accession, SRR5349572, as input). Scored wi
   repeat-family window takes the place of 8 of them, all right.
 - ***Ae. geniculata* with `tes/`:** a CRM signature (38.1-fold, significant cores on 14 of 14 chromosomes) decides and
   rejects the satellite families away from its cores. The centromeric family becomes a 1,216-bp chain of partial copies
-  of a longer repeat (`partial_chain`, never `high`) in the cores: 13 of 14 right. On chr05M insertion age moves the core
-  23 Mb off CENH3; the head-to-head test keeps the right call, which disagrees with its core and is `low`. The confident
+  of a longer repeat (`partial_chain`, never `high`) in the cores: 13 of 14 right. On chr05M, which has two CENH3 peaks,
+  insertion age moves the core onto one, 23 Mb from the right satellite call on the other; the head-to-head test kept
+  that call, `low` as it disagrees with its core, until the young core (0.19.3) moved it onto the core's peak (`medium`). The confident
   error, chr05U (2.1 Mb off), lies in the right part of a 9.3-Mb core whose left edge reaches CENH3
   ([future.md #45](future.md#45-confident-calls-at-the-edge-of-a-wide-ltr-core)).
 - ***S. verrucosum* with `tes/`** (CRM, 42-fold): 8 of 12 right, 7 of them confident. The confident error, chr06 (1.4 Mb
@@ -330,12 +347,12 @@ Pooled, {{TOM14_POOLED}}.
   passes on arrays that are mostly not centromeric (P 0.045), and the calls stay `low` only because no satellite
   dominates: the two safeguards are not redundant.
 - **With `tes/`, more than twice as many right, with confident errors.** A Tekay signature decides in all 13 (18- to
-  53-fold; in *S. chmielewskii* a family concentrated across the chromosomes seeds it). 14 of the 72 confident calls
+  53-fold; in *S. chmielewskii* a family concentrated across the chromosomes seeds it). 14 of the 75 confident calls
   are wrong (19%), a median 4.2 Mb from CENH3, against 2 of 8 in the benchmark's own tomato. Treat a `medium` call from
   a Tekay core in this genus as a place to check.
-- **What each branch did:** moving a call to a strong core is right on 35 of 41; thin cores (`weak_core`) on 7 of 15;
-  cores holding under half of the signature's elements (`minority_core`) on 41 of 58, all `low`. Calls that merely
-  agree with the core are the least reliable confident ones: 5 wrong of 18.
+- **What each branch did:** moving a call to a strong core is right on 37 of 43; thin cores (`weak_core`) on 7 of 15;
+  cores holding under half of the signature's elements (`minority_core`) on 39 of 56, all `low`. Calls that merely
+  agree with the core are the least reliable confident ones: 5 wrong of 19.
 
 {{TOM14_BRANCHES}}
 
@@ -499,7 +516,7 @@ maps simulated with the same coverage and distance decay, and the test cenfuse r
   extreme (`cis_trans_pair`, `low`): 12 of 12 right, none confidently wrong.
 - **Potato:** the dip, at a flank of the centromere, passes against the cores (7 of 12, P 1.4e-5): 9 of 11 right, 1
   confidently wrong.
-- **Effect on calls** (tomato, potato, *Ae. tauschii*): it raises 17 calls a level, all right; moves 6 `low` calls (4
+- **Effect on calls** (tomato, potato, *Ae. tauschii*): it raises 18 calls a level, all right; moves 6 `low` calls (4
   right after); lowers 7 confident calls it contradicts (4 right, 3 still confidently wrong); and moves the other 2,
   tomato's, to the extreme the trans contacts confirm (`cis_trans_pair`), both right.
 
@@ -783,8 +800,8 @@ the FASTA (GNU time; its memory maximum counts the largest process):
   then one plan per release), with dated amendments, kept with the runs (outside the repository).
 - **Development data.** Every genome was in view while rules were made. Each rule changed after a result was seen is
   listed below, with its reason and a recheck on other cases. A panel of 106 allotetraploids (4 of them with CENH3
-  truth since 0.17) checks rule changes by whether homoeologous chromosomes place their calls alike (667 of 1,110
-  pairs in 105 species with 0.19, 666 of 1,110 with 0.18, within 5% of chromosome length). The 22 genomes added in 0.17 were scored only after 0.16.1's
+  truth since 0.17) checks rule changes by whether homoeologous chromosomes place their calls alike (673 of 1,109
+  pairs in 105 species with 0.19.3, 667 of 1,110 with 0.19.0, 666 of 1,110 with 0.18, within 5% of chromosome length). The 22 genomes added in 0.17 were scored only after 0.16.1's
   rules were fixed; two candidate rules were registered with their criteria before their truth was examined
   (pepper's, part of their basis, excepted), and one rule (`at_interior`) was made on one of them afterwards (below).
   0.18's rule (`fam_over_low`) was registered with its criteria before its replay but after its effect on the stored
@@ -798,7 +815,11 @@ the FASTA (GNU time; its memory maximum counts the largest process):
   narrowed after its replay had been read (a form that also judged long-unit arrays left two chromosomes without a call),
   then missed two criteria (below) and was not adopted. The same correction of chance in the repeat lines' tests against
   Hi-C (and the family line's test against Hi-C read only on windows that hold a cluster) was registered before its replay
-  as changing no call, and changed none.
+  as changing no call, and changed none. The three LTR rules of 0.19.1-0.19.3 (below) were made on the 26 maize NAM
+  founders, outside this benchmark, and benchmarked here against criteria registered before the replay: no confident call
+  from right to wrong (development and added genomes), no rise in confident errors, no fall in the panel's homoeolog
+  agreement, identical calls in the runs without `tes/`, and no new confident call on holocentric genomes and controls.
+  All held but the first, which missed on one chromosome (below).
 - **Criteria that failed as written** (reported, not reworded):
   - Hi-C peaks within 4 bins of CENP-A wherever the test passes: in four apes they sit beside the unmappable array.
   - `high` right more often than `medium`/`low` at P ≤ 0.01: too few `high` errors to test.
@@ -833,6 +854,9 @@ the FASTA (GNU time; its memory maximum counts the largest process):
     were right less often than confident calls in both sets and no call moved: development 4 of the 12 chromosome-runs it
     took out of the confident class were right, added genomes 1 of 1, and 3 calls moved as side effects (one lowered call
     then moved by the cis Hi-C line; two pepper calls when Hi-C's references changed), so it was not adopted.
+  - No confident call from right to wrong with 0.19.1-0.19.3 (registered before the replay): pepper Zunla-1 Chr12, in
+    its two runs with Hi-C, went from right `medium` to a confident error 3.1 Mb off, a knock-on through Hi-C's
+    references ([what 0.19.3 changed](#genomes-added-in-017)). The rules were kept.
 
 **Rules changed after a result was seen** (grouped by line):
 
@@ -871,3 +895,6 @@ the FASTA (GNU time; its memory maximum counts the largest process):
 | an AT trough centred in the terminal 5% of its chromosome places no call alone: the deepest interior trough does, or none (`at_interior`, 0.17) | *P. carinii* (added in 0.17): its troughs passed the test, and the 5 calls on terminal troughs were all wrong | from the FASTA, outside the acrocentric mouse, troughs in a terminal 5% lay on the centromere on 3 of 22 chromosomes; the 424 development runs replayed: no call changed |
 | the repeat-family line acts where its windows and the repeat-density peaks overlap on most chromosomes beyond chance, though its own test did not pass (`fam_rep_pair`, 0.19) | the census of the 0.18.0 runs: the family test failing where its windows are right (*Ae. tauschii* P 0.015, windows right on 7 of 7; LA1028, LA1777, LA2134, P 0.023-0.12) | the holocentric genomes: it passes genome-wide in 1 of 9 (*Luzula sylvatica*, 4 of 6) and acts in none; the panel: 1 call moves, agreement 666 -> 667 of 1,110 pairs; siamang and *C. neoformans* pass and no call changes; a code review then took chance over the span both lines read and left out windows without a cluster (the first form had moved 1 `low` call in *Luzula*) |
 | a passing repeat-family window holding a cluster replaces a `low` satellite call it contradicts beyond the wider of the two intervals, still `low` (`fam_over_low`, 0.18), only where the satellite could not vouch for the call and no other line speaks to it | 0.17's form moved a call on any gap and failed its registered test in *Populus euphratica*, whose right 5-12-Mb satellite calls had windows 0.3-3.6 Mb outside them; a code review; the holocentric *Leptidea*, whose windows hold 0-2 family K-mers | the panel: agreement 665 of 1,119 -> 666 of 1,110 pairs (the development and added-genome effects, 94 wrong -> right and 2 right -> wrong, 11 -> right and 0 lost, were computed before the rule was registered) |
+| a CRM core under 10-fold may reject a satellite family that also fails the one-per-chromosome test (0.19.1) | the 26 maize NAM founders, outside the benchmark: broad CRM cores let the knob repeat be chosen over CentC | the benchmark replay, against criteria registered before it: of the calls 0.19.3 changed, it changed only pepper's; with its narrower calls as Hi-C's references, right calls with Hi-C turned wrong, all made right again by 0.19.2-0.19.3 but Zunla-1 Chr12, a confident error |
+| a family joins the LTR signature only where at least 4 times the cores' share of its copies lies inside them (`TE_RECRUIT_FOLD`, 0.19.2) | the maize NAM founders: Retand and Tekay families little enriched at the centromeres widened the cores | the same replay: 4 confident errors made right (*Sesbania* chr1 of both lines, SbTA02 chr5, *O. australiensis* chr2), 11 right calls raised and 1 lowered, none made wrong |
+| a strong core's call moves to the young core, drawn from the youngest tenth of the signature's dated copies, where those copies mark it significantly more than the call (`young_core`, 0.19.3) | the maize NAM founders: CRM copies with identical LTRs lie on CENH3 more often than the calls ([future.md #85](future.md#85-placing-the-call-on-the-youngest-copies)) | the same replay: 8 confident errors made right (maize Mo17 chr5 and *Ae. tauschii* Chr7 in 3 runs each, pepper G1-36576 Chr09 and, with Hi-C, Chr08), none made wrong; over the three rules the panel's homoeolog agreement 667 of 1,110 -> 673 of 1,109 pairs |

@@ -147,7 +147,8 @@ satellite fails and its Tekay family decides; *Arabidopsis*' CEN180 passes and A
   also fail the [one-per-chromosome test](#one-locus-per-chromosome-a-test-of-the-satellite-line-satkaryotypepy): below
   10-fold the core alone is too weak, so the satellite must speak against itself too. Maize NAM lines whose CRM cores are
   8-25 Mb at 2-3.5-fold (CML69, B97, Oh43) otherwise chose the knob repeat on every chromosome, its arrays tens of Mb from
-  the cores, and CentC on none. The families are chosen again until none disagrees (`seq_rejected_family`, where a
+  the cores, and CentC on none. Of the benchmark genomes with truth it changed only pepper's calls, whose satellite 0.19.0
+  already set aside (future.md #86). The families are chosen again until none disagrees (`seq_rejected_family`, where a
   rejected cluster of ≥ 20 kb lies outside the call).
 - *Agrees:* a call that agrees with the core is at least `medium` (`te_concordant`; a chain of partial hits beside the core
   stays `low`), and the two caps above do not apply to it. A chromosome without a call takes the core, `medium`.
@@ -189,6 +190,7 @@ is used three ways:
   the full core, so a Hi-C move can shift such a call. In an exploratory analysis of the 26 maize NAM founders (future.md #85),
   the densest 1-Mb window of each chromosome's CRM copies with identical LTRs lay within 1 Mb of CENH3 on 231-234 of 242
   chromosomes, against 210 for the 0.19.2 call (chr5 6 to 25 of 25). One species, and the rule was chosen after seeing it.
+  0.19.3 is right on 230 of those 242; on the benchmark it moved 21 calls, and the 10 with truth are right after the move.
 
 ## AT troughs (`atline.py`)
 
@@ -648,7 +650,7 @@ Every threshold is fixed, with its reason. cenfuse's are in `cenfuse/params.py`;
 | locus fold | 2 | a named heuristic: interspersed families 1.1-1.3, plant TE-derived arrays 2.5-3.4, satellites ≥ 15 |
 | LTR core | ≥ 3 independent insertion sites | three independent insertions make a locus (*Chlorella*'s centromeres hold a few elements each) |
 | LTR fold | 10 | measured without truth: in 42 polyploids whose best marker is not CRM, cores agree with independent FASTA-only calls at median 0.30 at or below 10-fold, 0.75 above |
-| LTR recruitment | ≥ 5 elements; ≤ 5 rounds; ≥ 4-fold | fewer cannot reach P ≤ 0.001; results do not depend on them (152-155 of 172 right cores over 1-4 rounds, 3-10 elements). Fold: the maize NAM cores are the same at every floor from 3 to 6 (0.19.2); not yet benchmarked outside maize |
+| LTR recruitment | ≥ 5 elements; ≤ 5 rounds; ≥ 4-fold | fewer cannot reach P ≤ 0.001; results do not depend on them (152-155 of 172 right cores over 1-4 rounds, 3-10 elements). Fold: the maize NAM cores are the same at every floor from 3 to 6 (0.19.2); on the plant benchmark it made 4 confident errors right and none wrong (future.md #83) |
 | age | 3 dated copies per site; peaks ≥ half the highest | as the three insertions of a core; the core's half-maximum |
 | AT troughs | 1-kb bins; 1-500-kb windows; troughs ≥ 5 windows apart; class ≤ 1.5 N | *Malassezia*'s 3-5-kb centromeres; the known regional centromeres; one centromere gives several close troughs; a named heuristic |
 | repeat density | 21-mers; windows 10-500 kb; a window half outside satellite arrays; 1 in 32 21-mers above 200 Mb; P ≤ 0.01 | odd K, chance recurrence ≤ 2e-4 in 0.5 Gb; one transposon copy fills a smaller window; a majority; memory; shuffles passed 6.5% at 0.05 |
@@ -675,7 +677,7 @@ Every threshold is fixed, with its reason. cenfuse's are in `cenfuse/params.py`;
 | LTR core floor | 3 independent insertion sites | 5 elements: missed *Chlorella*'s centromeres |
 | LTR elements without a lineage (fungi) | not used | pooled, they lifted the honesty cap in fish and *Oryza*, or qualified in 9 fish genomes without truth ([future.md #47](future.md#47-centromeric-retroelements-the-ltr-line-cannot-read)) |
 | several qualifying LTR candidates | CRM first, then the most specific | chromosomes with a core first: agreed less with independent satellite calls |
-| insertion age as a locator | among comparable peaks (`te_age_core`); as a second line for Hi-C (`moved_with_age`); since 0.19.3 the young core, which moves a strong core's call only where the premise holds in the genome and its young copies mark it significantly more than the call (`young_core`) | the young copies' core alone in place of the density core: on CENH3 on 128 of 172 chromosomes with truth (0.13), the density core on 155. The gated young core is not yet benchmarked on the plant genomes (future.md #85) |
+| insertion age as a locator | among comparable peaks (`te_age_core`); as a second line for Hi-C (`moved_with_age`); since 0.19.3 the young core, which moves a strong core's call only where the premise holds in the genome and its young copies mark it significantly more than the call (`young_core`) | the young copies' core alone in place of the density core: on CENH3 on 128 of 172 chromosomes with truth (0.13), the density core on 155. The gated young core on the plant benchmark: 10 moved calls with truth, all right after the move, 7 of them confident errors before (future.md #85) |
 | CpG dip inside a call | the deepest run below half the ±500-kb running median (level dip), else the deepest spread dip | the deepest bin: lands on array edges. The longest run below half the array median: on the CDR 52/90. The most prominent valley, its half-depth run (the earlier rule): on CENP-A 57/67 right calls in five truth genomes (deepest run 61/67, same width) |
 | CpG rotations | any offset | offsets at least a tenth of the chromosome away (the earlier rule): P ≤ 0.05 for 7%, 15% and 32% of null calls spanning 5%, 15% and 30% of their chromosome |
 | CpG gate pooling | Fisher's method over the references' P | the count of P ≤ 0.05 (binomial at 0.05, the earlier rule): with exact rotations it fails chimpanzee and gorilla (P 0.03), whose wide calls rarely reach 0.05 one by one |

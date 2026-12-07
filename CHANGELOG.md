@@ -6,6 +6,25 @@ or `medium`.
 
 ## 0.19.3 (2026-12-02)
 
+- **Benchmark of 0.19.1-0.19.3.** Every run of the 0.19.0 release was redone with 0.19.3 (318 benchmark runs, 106 panel runs
+  and the 40 runs of the genomes added in 0.17), and the 19 runs it changed also with 0.19.1 and 0.19.2, so each change has
+  its rule. Development genomes: 15 chromosome-runs changed and none went from right to wrong; confident errors 82 to 76,
+  right calls 3,508 to 3,514. The young core (0.19.3) made maize Mo17 chr5 and *Ae. tauschii* Chr7 right in 3 runs each
+  (confident errors before) and raised *Ae. geniculata* chr5M from `low` to `medium`; the fold floor (0.19.2) raised 8 right
+  tomato calls (LA0458, LA1982). Genomes added in 0.17: confident errors 29 to 25, right calls 378 to 382. The fold floor made
+  *Sesbania bispinosa* chr1 (both accessions), SbTA02 chr5 and *O. australiensis* chr2 right; the young core made pepper
+  G1-36576 Chr09 and, with Hi-C, Chr08 right. **One right call became a confident error**: pepper Zunla-1 Chr12 in its two
+  runs with Hi-C. Its sequence call was wrong in 0.19.0 as well (the CRM core lies beside CENH3), and Hi-C moved it. 0.19.1
+  rejects pepper's satellite family, which 0.19.0 already set aside as away from the cores, so long-unit arrays inside the
+  cores narrow four calls; with those as references the Hi-C peak, still on CENH3, fails its leave-one-out stability test and
+  no longer moves the call (`hic_disagrees_weak`; future.md #86). 0.19.1 alone made 7 such pepper chromosomes wrong (6
+  confidently); 0.19.2 and 0.19.3 restore 6. 8 right pepper and *O. australiensis* calls fall from `high` to `medium` and 4
+  rise. On the polyploid panel (no truth) 218 calls moved in 31 species, 67 confident calls fell to `low` and 24 rose from it
+  (not credited to single rules; in *Arachis* the fold floor keeps 1-3 of 17-21 Tekay families and 7 calls the wide cores had
+  confirmed fall to `low`), and *Bothriochloa decipiens* CM041628.1 lost its `low` call (`long_unit_unsupported`);
+  homoeologous calls agree more often (667 of 1,110 pairs to 673 of 1,109). The 231 runs without `tes/` give identical calls,
+  and the controls gain no confident call. On the 26 maize NAM founders (CENH3 ChIP, 249 chromosomes with truth) the right
+  calls go from 190 (0.19.0) to 191, 213 and 233 (0.19.1, 0.19.2, 0.19.3).
 - **The call moves to the young core.** A core drawn from all of a signature's LTR copies spans the old site and the new one
   where a centromere has moved, while copies insert into the active centromere. The youngest tenth of the signature's dated
   copies over the genome (`TE_YOUNG_SHARE`, ties in) now have a core of their own on each chromosome, the young core
@@ -23,7 +42,7 @@ or `medium`.
   0.19.3. In an exploratory analysis of the 26 maize NAM founders (FASTA + LTR_peel, CENH3 as truth; future.md #85), the
   densest 1-Mb window of each chromosome's CRM copies with identical LTRs lay within 1 Mb of CENH3 on 231-234 of 242
   chromosomes, against 210 for the 0.19.2 call (chr5 6 to 25 of 25). The rule was chosen after seeing that data, on one
-  species. **Not benchmarked on the plant genomes**: run the plant benchmark before release (future.md #85).
+  species; on the benchmark it made 8 confident errors right and none wrong (first entry).
 - A satellite folder made by an earlier version is recomputed from classify when a run resumes it (results version 0.19.3),
   so its calls and `te_signature.tsv` always come from one version. The search stages are kept.
 - `te_call_elements` and `te_core_elements` write a count of 0 as `0`, no longer `.` (`centromeres.tsv` and the satellite
@@ -38,7 +57,9 @@ or `medium`.
   floor, 221 of 260 calls are unchanged from 0.19.1, 13 move 29-57 Mb back onto CentC (chr8 in 6 lines, chr6 in 4, chr10 in 2,
   chr2 in 1), `high` calls go from 196 to 204 and calls wider than 3 Mb from 15 to 8. 18 CentC calls become the 1.5-4 Mb CRM core
   0.1-2.4 Mb beside them (`satellite_beside_core`), which no NAM truth can yet check (future.md #82). Genomes without an LTR
-  signature are unaffected. **Not benchmarked on the plant genomes**: run the plant benchmark before release (future.md #83).
+  signature are unaffected. On the benchmark (0.19.3's first entry) the floor made 4 confident errors right (*Sesbania*,
+  *O. australiensis*), raised 11 right calls and lowered 1 (pepper Zunla-1 Chr06 with all inputs), and made none wrong; on the
+  panel's *Arachis* it lowered 7 satellite calls to `low` (future.md #83).
 
 ## 0.19.1 (2026-12-01)
 
@@ -47,7 +68,9 @@ or `medium`.
   chromosome of 13 NAM founders, and the cores then replaced its calls with 5-25 Mb windows. Over the 26 founders CentC-backed
   calls go from 201 to 244 of 260 and calls wider than 3 Mb from 59 to 15. A family that passes the test is never rejected by
   a low-fold core. The 12 vertebrate benchmark genomes replayed with their `tes/` give identical families and calls (none has an
-  LTR signature). **Not benchmarked on the plant genomes**: run the plant benchmark before release.
+  LTR signature). On the benchmark (0.19.3's first entry) it changed only pepper, through Hi-C's references: alone it made
+  7 right pepper chromosomes with Hi-C wrong (10 chromosome-runs, 9 of them confident errors); 0.19.2 and 0.19.3 restore 6,
+  and Zunla-1 Chr12 stays wrong (future.md #86).
 
 ## Docs update (2026-11-23, no new version)
 
