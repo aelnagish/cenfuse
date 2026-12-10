@@ -3,7 +3,7 @@
 Open problems after cenfuse 0.19.3, for developers. Each entry gives the problem, its evidence, what would settle it
 (**Settle**) and where to start (**Code**). Entry numbers are stable (the code, tests and docs cite `future.md #N`); a closed
 entry keeps its number as one line under [Closed entries](#closed-entries). Release history: [CHANGELOG.md](../CHANGELOG.md).
-The next new entry is 87.
+The next new entry is 88.
 
 **Status.** *open*; *partly done*; *built, unchecked* (in the code, untested by truth); *waiting for data*; *user's decision*.
 Ideas measured and not adopted: [Tested, not adopted](#tested-not-adopted) and [Tried and set aside](#tried-and-set-aside-not-in-designmd).
@@ -30,7 +30,8 @@ An entry is done only when these hold (design.md, Principles).
    benchmark.md's table of rules changed after a result was seen. A rule built on one genome waits for a second, or stays a named
    heuristic that makes no confident call (#70, #72).
 4. **No data are held out** (user's decision, 2026-11-08): every benchmark genome, the 13 tomatoes, *S. verrucosum*, *Ae.
-   geniculata* and the panel are development data. Rule 3 does the work that holding data back did.
+   geniculata* and the panel are development data. Rule 3 does the work that holding data back did. The one exception is
+   the Malayan tapir, held out since 2026-12-09 (#87).
 5. **Replay on the panel too** (#68). It has no truth, but it caught a bad 0.15 rule and three 0.16 candidates the benchmark favored.
 6. **Keep the controls silent** (`cenfuse control`; the methylation one has no generator, #34): randomized Hi-C (57 runs) passes no
    test and changes no call; shuffled LTR positions (270 shuffles of 54 genomes) give no signature; holocentric genomes (196
@@ -82,7 +83,7 @@ clusters (40 chromosome-runs where the second array is right) and yeasts' AT tro
 ## All entries
 
 Grouped by area below; each entry opens with its status.
-- **Open:** 2, 6, 16, 27, 28, 38, 41, 42, 43, 45, 48, 49, 50, 51, 54, 55, 57, 61, 70, 71, 72, 77, 78, 79, 81, 82, 86.
+- **Open:** 2, 6, 16, 27, 28, 38, 41, 42, 43, 45, 48, 49, 50, 51, 54, 55, 57, 61, 70, 71, 72, 77, 78, 79, 81, 82, 86, 87.
 - **Partly done:** 1, 5, 8, 9, 10, 14, 15, 34, 35, 37, 39, 44, 46, 47, 52, 53, 56, 58, 60, 62, 63, 65, 66, 73, 76, 83, 84, 85.
 - **Built, unchecked by truth:** 30, 31, 32, 68, 74. **Waiting for data:** 4, 13, 22, 29. **User's decision:** 7, 80.
 - **Tested, not adopted:** 3, 40, 67, 75 ([below](#tested-not-adopted)). **Closed:** 11, 12, 17-21, 23-26, 33, 36, 59, 64, 69
@@ -121,7 +122,7 @@ gives no truth ([Tried and set aside](#tried-and-set-aside-not-in-designmd)).
 |---|---|
 | tobacco (*N. tabacum*), eggplant CENH3 (accessions to find; *N. benthamiana* was added in 0.17) | CRM that is not centromeric (#46) |
 | Grevy's zebra mEquGre1 (GCA_057876975.1; CENP-A ChIP SRR17956804, input SRR17956803, other animals; Cappelletti et al. 2022, 10.1093/molbev/msac162) | 13 of 23 centromeres satellite-free, several beside inactivated satellite centromeres: #78 in a mammal |
-| Malayan tapir mTapInd1 (GCA_031878655.1; CENP-A ChIP SRR35264170, input SRR35264171, the assembled animal; Biundo et al. 2026, 10.1038/s42003-026-10612-2) | 2-3 repositioned satellite-free centromeres (#50) |
+| Malayan tapir mTapInd1 (GCA_031878705.1, the paper's hap2; CENP-A ChIP SRR35264170, input SRR35264171, the assembled animal; Biundo et al. 2026, 10.1038/s42003-026-10612-2) | used: held out, scored once against the paper's centromeres, 21 of 25 right (#87) |
 | *N. benthamiana* NbT2T Hi-C (GSA only, 180-250 GB) | the 8 chromosomes whose centromere sits away from the main satellite (#78) |
 | *Leishmania major* KKT1 ChIP (ERR2030267, input ERR2030268) | no truth at 4-fold (1.5-2.7-fold at best, 10 M reads): kinetoplastid kinetochores need their own rule |
 | wheat Chinese Spring (T2T GCA_040256815.2; ChIP SRR9089557/8, DRR821424/5) | a hexaploid; CRM plateaus (#45) |
@@ -206,6 +207,90 @@ and 149 of 197 on the development genomes. Most confident misses come from centr
 - **Settle:** `medium` on the added genomes as reliable as on the development genomes (88%), with no right confident call lost
   on either. **Code:** `sat/signature.py`, `sat/centromere.py`, `fuse.py` (`_confidence`).
 
+### 87. The Malayan tapir, a held-out mammal
+
+Open. Held out (user's decision, 2026-12-09, the one exception to rule 4). It was scored once and is never tuned against. Each
+idea below comes from this one genome, so it is built and tested on the development genomes (rules 1-3), never on the tapir, which
+is rescored only to report a release.
+- **Run and truth.** cenfuse 0.19.3 on the VGP assembly GCA_031878705.1 (NCBI's mTapInd1 hap1, the paper's hap2, 26 chromosomes),
+  with HiFi 5mC (reads mapped to both haplotypes, then split), the VGP Dovetail Hi-C and LTR_peel. The truth is the paper's own
+  centromeres (Biundo et al. 2026, Commun Biol, 10.1038/s42003-026-10612-2, Supplementary Data 3 and 4), from CENP-A ChIP of the
+  assembled animal mapped to both haplotypes. It is the span of the arrays marked centromeric, or this homolog's SNV-phased
+  satellite-free domain, on 25 chromosomes. TIN9 has none, its active array falling in an assembly gap on this haplotype. Rule
+  `overlap`, fixed before the calls were seen (outside the repository, methbench `truth/published/mTapInd1.paper.bed`). The frozen
+  ChIP rule gives truth on only 3 chromosomes, because CENP-A reads spread over 22 near-identical TINSat1 arrays (as for *B. rapa*
+  TU1 and CX1).
+- **Score.** 21 of 25 right (13 `high`, 5 `medium`, 3 `low`, 1.0 expected by chance), no confident error, all from the satellite
+  line. Right on 21 of the 22 satellite centromeres, 0 of the 3 satellite-free ones. Hi-C failed its gate (0 of 14 references) and
+  the CpG gate passed. Right calls are 0.07-5.7 Mb wide (median 1.3 Mb), mostly the whole array.
+- **Competing arrays are ranked by satellite bp alone.** Six chromosomes carry non-centromeric TINSat1 arrays as similar to the
+  centromeric ones as those are to each other, which the paper reads as possible relics of ancestral centromeres inactivated by
+  the karyotype's fusions (TIN5, 11, 12, 24 long, TIN22 and 25 short). cenfuse chose the active array on all six. On three the
+  relic held at least half the call's satellite (`competing_cluster`), so the right call stayed `low`: TIN11 (CM062925.1, 626
+  against 442 kb), TIN22 (CM062938.1, 73 against 46 kb) and TIN24 (CM062939.1, 1,726 against 1,687 kb, a 2% margin). On TIN21
+  (CM062936.1) the active array lost. It is 22 kb, 0.1 Mb from the telomere, with CENP-A running past it into unique DNA, and a
+  methylated copy 0.8 Mb in won with 24.3 against 21.6 kb (the two look like one 0.9-Mb duplication). `satellite_call` sorts
+  clusters by union bp and nothing else. `near_end` is only a flag, set after the choice, and on these four chromosomes it changed
+  no confidence. So no end rule helps here: preferring the terminal cluster would fix TIN21 and flip TIN11, TIN22 and probably
+  TIN24.
+- **The CpG track tells every one of these pairs apart, but the CpG line never compares them.** True against false cluster: TIN21
+  median methylation 0.02 against 0.66, TIN22 0.01 against 0.68, deepest dip over background TIN24 0.10 against 0.81 and TIN11
+  0.19 against 0.90 (`work/cpg/*.pkl`). The line tests only the call, needs 10 array bins with data (TIN21's call has 5) and looks
+  elsewhere (`cpg_elsewhere`) only for a dipless call. **Idea.** Let CpG judge the two clusters of a `competing_cluster` pair,
+  small arrays included, first as a confidence check (a right `low` call whose rival is fully methylated), then as a tiebreak.
+  Choosing among all arrays was rejected (the most prominent valley across clusters took the wrong cluster on 8-10 of 25 ape
+  chromosomes, design.md, Choices tested and rejected), so the test is narrower, the top two clusters only, where one is
+  hypomethylated as a whole and the other is not. #38, #41, #55.
+- **Satellite-free centromeres, 0 of 3.** TIN4 (CM062932.1) and TIN15 (CM062931.1) have no TINSat1 array and got no call, their
+  only candidate being an unsupported long-unit array (`long_unit_unsupported`). TIN18 (CM062930.1) got a `low` call 2 Mb away
+  (76.5-82.6 Mb) on chains of partial copies of a 1-kb repeat (`partial_chain`, `diffuse`). No confident error, as on the donkey
+  (#50). Leads:
+  - *Seed satellite.* TIN18's 70-kb domain holds that chromosome's only copies of the genome's centromeric family. cenfuse
+    annotated them (sat01, 7.1 kb at 74.34 Mb and 3.6 kb at 74.50 Mb, the domain's two edges) but called the 1-kb chains. The
+    paper reads such tracts, here and on two zebras' X, as the first seeds of satellite expansion. A chromosome with no array of
+    the genome's centromeric family, but a few kb of it in one place, may mark a young centromere. One case only, since TIN4's and
+    TIN15's few copies lie away from their domains. Check on the donkey and Grevy's zebra (#35).
+  - *Hi-C near misses are not evidence here.* TIN4's de novo Hi-C peak lay 50 kb from its domain (`high`) and TIN18's align core
+    touched its own. But de novo and anchored peaks each came within 0.5 Mb of the truth on only 3 of 25 chromosomes, and no two
+    Hi-C lines agreed beyond chance (`line_tests.tsv`). They do not justify a role for failed Hi-C by themselves. The gap-rank
+    test of #50 would need its own P here.
+  - *Orthologous hotspots.* TIN4's domain sits at the position orthologous to horse chr11's satellite-free centromere (the
+    benchmark's horse truth), and donkey chr8's CENP-A-bound duplications lie in the region orthologous to the interval between
+    TIN15's two domains. Three lineages made satellite-free centromeres independently at the same places, so a related genome's
+    centromere could nominate a region on a chromosome without a sequence call (#84). The benchmark's horse and donkey, and
+    Grevy's zebra (#35), can test it.
+  - *What the domains look like* (the paper): 70-370 kb, often a major and a minor CENP-A peak about 50 kb apart, enriched in LTR
+    elements and poor in SINEs. The LTR line gave no core on any tapir chromosome.
+- **Homologs with different centromeres.** TIN15's two homologs carry CENP-A 3.7 Mb apart (23.73-24.09 Mb for this homolog,
+  27.69-27.98 Mb for the other, in this assembly's coordinates), and the paper finds homolog differences at several satellite
+  centromeres too. The 5mC reads were mapped to both haplotypes, so CpG mostly reads this homolog, but the Hi-C was mapped to this
+  haplotype alone and mixes both. Where both haplotypes are assembled, map Hi-C to both as well and report per-homolog evidence.
+  The truth keeps this homolog's domain only.
+- **A centromere lost to an assembly gap.** On this haplotype TIN9 (CM062923.1) keeps only a 230-kb pericentromeric TINSat1 array
+  without CENP-A, and the paper puts the domain in a local gap. cenfuse called that array `high` (90.55-90.78 Mb). The
+  array starts 1 bp after a 200-bp gap (90,551,686-90,551,886), so `call_gaps` is 0 and nothing marks the call. It is probably the
+  right locus, but its kinetochore is not in the assembly. A gap abutting the call's array is one of #43's signs of an incomplete
+  centromere. TIN9 is not scored.
+- **Kinetochore placement inside arrays.** Overlap with whole arrays cannot test where in the array a call puts the kinetochore.
+  The paper finds CENP-A on each array's most homogeneous repeats, as in primates. Against the ChIP's own domains inside the
+  arrays (methbench domain rule, 10-kb bins), the CpG kinetochore overlapped on 4 of 6 chromosomes (TIN1, TIN16, TIN22, TIN24,
+  though TIN22's array is only 73 kb) and lay 30 and 75 kb away on TIN23 and X. On TIN20 it sat on the ChIP's top bin inside the
+  array (0.7 Mb). A first check of #55 outside primates. A diploid ChIP remap (methbench `CHIP_DIP`) would sharpen it.
+- **The centromeric family is read at a sub-period.** The seed search found TINSat1's 646-bp unit (sat15_646, 99% identical to the
+  paper's consensus, the largest genome span of any family, 28.8 Mb), but annotation kept none of its 147,400 hits, and the arrays
+  went to sat01_228, a 228-bp family matching parts of TINSat1 at 77-83% (`annotate/*.search_cost.tsv`). Placement did not suffer,
+  but monomer-level readouts (HOR units, identity, a homogeneity profile for the item above) see the subunit. Find the rule that
+  drops a full-length family for its subunit, and whether it does so in development genomes.
+- **CENP-B boxes do not mark centromeres here.** They are absent from TINSat1, TINSat2 and the satellite-free domains. Only TIN9's
+  arrays carry them (167 and 210 per haplotype), and only TIN9's primary constriction labels with anti-CENP-B. The CENP-B-box
+  feature floated in #38 (from mouse) would not carry to this genome.
+- **Hi-C sees nothing here.** The gate failed (0 of 14), four anchored peaks sat at chromosome ends (`telomeric`), and no Hi-C
+  line agreed with the satellite line beyond chance. The 22 centromeric arrays are near-identical TINSat1, so contacts in them map
+  at MAPQ 0 (#49).
+- **Settle:** each idea passes on the development genomes under rules 1-9. The tapir is then rescored to report, and its 21 right
+  calls stay right. **Code:** `sat/centromere.py` (`satellite_call`, `finalize`), `sat/classify.py` (`make_clusters`),
+  `sat/annotate.py`, `cdr.py` (`assess`, `elsewhere`, `MIN_BINS`), `fuse.py` (`decide`), `interpret.py`.
+
 ## Satellites
 
 ### 1. Calls on chains of partial copies
@@ -240,6 +325,8 @@ another.
   (of the two weaker peaks that rule kept out, this one would have been right and CHM13 chr21's wrong).
 - **Mouse**: the AT trough chooses the minor satellite (`at_chose_alt`, 18 of 20 from the FASTA, `low`; #70), a rule shaped on mouse
   alone. Chr2, 5 and 14 share one byte-identical end (9,259-807,536).
+- **Malayan tapir** (#87, held out): TIN21's 22-kb active array lost to a methylated copy 0.8 Mb in by 2.7 kb of satellite.
+  Its CpG track separates that pair and three right `low` calls from their rivals, but the CpG line never compares two clusters.
 - **Approach.** Settle the orangutan truth (2025 CDR, CenSat v2.0, both haplotypes). A second line for a weak Hi-C peak against
   `high` (a CpG dip at the peak; CpG alone chose badly: design.md, Choices tested and rejected). For two satellites at one end, a
   sequence feature of the CENP-A satellite (CENP-B boxes in mouse; an idea).
@@ -293,7 +380,8 @@ gaps are reported (`call_gaps`) but change nothing. The 56 ape centromeres misas
 with published repair intervals, are free positive controls. A collapsed array makes spanning pairs farther apart than their
 coordinates, mimicking the cis dip (#29); mouse chr2, 5 and 14 share one templated end (#38). **Approach.** Report per call what an
 incomplete centromere looks like (a gap in or beside the call, a short array, a call away from its karyotype position).
-**Settle:** the ape repairs flagged; T2T assemblies not. **Code:** `morphology.py`, `interpret.py`.
+The Malayan tapir's TIN9 (#87) is a case: a `high` call on a pericentromeric array that starts 1 bp after a gap, its CENP-A
+array unassembled. **Settle:** the ape repairs flagged; T2T assemblies not. **Code:** `morphology.py`, `interpret.py`.
 
 ### 44. Holocentric genomes: one low call per chromosome
 
@@ -669,8 +757,8 @@ Open. At about 100 M pairs and MAPQ 30, the CENP-A domain lies in bins without a
 chromosomes (blind blocks of median 2.5 Mb in chimpanzee to 19 Mb in gorilla); the anchored peak overlaps CENP-A on 5 of 157, a
 median 3.2 Mb away at the blind block's edge. A passing test certifies that Hi-C sees the array, not the kinetochore. MAPQ ≥ 1
 changes nothing (near-identical copies map at MAPQ 0). **Settle:** remap one ape library keeping multi-mapped reads, or through
-array-unique k-mers, and measure what is recoverable; Pore-C if public data exist for a T2T genome with CENP-A truth. **Code:**
-`hic/io.py`, `hic/bins.py`, `hicfuse.py` (`visible_window`).
+array-unique k-mers, and measure what is recoverable; Pore-C if public data exist for a T2T genome with CENP-A truth. The
+Malayan tapir's Hi-C fails its gate outright (0 of 14, #87). **Code:** `hic/io.py`, `hic/bins.py`, `hicfuse.py` (`visible_window`).
 
 ### 50. Satellite-free centromeres in mammals
 
@@ -685,6 +773,8 @@ role (a `low` call where there is no sequence call); other mammals and controls 
 - **Donkey** (0.17, T2T, CENP-A of two other donkeys, [benchmark.md](benchmark.md#genomes-added-in-017)): 14 of 31 right from
   the FASTA, all `low`, no confident error. The satellite calls on its satellite-free centromeres are wrong, but
   `no_dominant_satellite` and the failed one-per-chromosome test keep them `low`.
+- **Malayan tapir** (#87, held out): 0 of 3 satellite-free centromeres, no confident error. TIN4's domain is orthologous to horse
+  chr11's. The tapir's failed Hi-C lines came near two of the three domains, but no nearer than they came to the truth elsewhere.
 
 ### 51. Hi-C tests at their threshold
 
@@ -950,6 +1040,8 @@ and its specificity rests on rotated tracks and one plant.
 - **Genomes without truth**: the duck passes on 2 chromosomes of 50 (0.15.0's own test, with every rotation offset, passes none):
   21 of its 47 calls span at least a sixth of their (micro)chromosome, where no exact test within the chromosome reaches a small P;
   the width alone would pass it (43 chromosomes). The house wren likewise (0.15.0 with every offset: 0 of 40), which the depths pass.
+- **Malayan tapir** (#87, HiFi, held out): the gate passes, and the CpG kinetochore lies within 75 kb of the ChIP's domain inside
+  the array on 6 of 6 chromosomes where the ChIP shows one, overlapping it on 4.
 - **Chromosomes are not independent under a shared move**: the toad's track moved by the same share of every chromosome (a
   quarter, a half) still passes the gate, though moves drawn per chromosome pass on 0.05% of simulated genomes; Fisher's method
   assumes the chromosomes' P values independent. Lead: a gate calibrated against moves shared by all chromosomes.
